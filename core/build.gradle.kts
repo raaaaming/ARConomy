@@ -10,37 +10,29 @@ kotlin {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
-    compileOnly(rootProject.files("libs/arc-core-1.0.0-Beta.jar"))
-    ksp(rootProject.files("libs/arc-ksp-1.0.0-Beta.jar"))
+    compileOnly(rootProject.files("libs/arc-core-1.0.0.jar"))
+    ksp(rootProject.files("libs/arc-ksp-1.0.0.jar"))
     implementation(project(":api"))
-    implementation("org.xerial:sqlite-jdbc:3.47.1.0")
+
+    // ARCPosed 가 제공하는 SqliteStorageService 타입 참조용.
+    // arcposed 가 export 한 kr.arcadia.arcposed.service 패키지를 경계 너머에서 쓰려면
+    // 컴파일 타임에 해당 jar 의 타입이 보여야 한다. 런타임엔 호스트가 arcposed 모듈로 제공.
+    compileOnly(rootProject.files("libs/ARCPosed-1.0.0.jar"))
+
+    // Exposed: 테이블/DSL 타입(컴파일 체크·자동완성)만 필요. 런타임은 arcposed 가 libraries 로 가져온다.
+    // 셰이딩 금지 → compileOnly.
+    compileOnly("org.jetbrains.exposed:exposed-core:1.3.0")
+    compileOnly("org.jetbrains.exposed:exposed-jdbc:1.3.0")
 }
 
 tasks.shadowJar {
     archiveBaseName.set("ARConomy")
     archiveClassifier.set("")
     dependencies {
+        // 자체 :api 만 포함. sqlite-jdbc / Exposed 는 더 이상 번들하지 않는다
+        // (arcposed 모듈이 런타임에 제공).
         include(project(":api"))
-        include(dependency("org.xerial:sqlite-jdbc"))
     }
-    // sqlite-jdbc 는 JNI 네이티브 바이너리가 org.sqlite.core.NativeDB 를 하드코딩하므로
-    // relocate 하면 JNI 심볼 불일치로 NoClassDefFoundError 가 발생한다. relocation 불가.
-
-    // 14MB → 2MB: 서버에서 실제로 사용하는 플랫폼 3가지만 유지.
-    // Linux x86_64 (대부분의 서버), Linux aarch64 (ARM 서버), Windows x86_64 (개발용)
-    exclude("org/sqlite/native/FreeBSD/**")
-    exclude("org/sqlite/native/Linux-Android/**")
-    exclude("org/sqlite/native/Linux-Musl/**")
-    exclude("org/sqlite/native/Linux/arm/**")
-    exclude("org/sqlite/native/Linux/armv6/**")
-    exclude("org/sqlite/native/Linux/armv7/**")
-    exclude("org/sqlite/native/Linux/ppc64/**")
-    exclude("org/sqlite/native/Linux/riscv64/**")
-    exclude("org/sqlite/native/Linux/x86/**")
-    exclude("org/sqlite/native/Mac/**")
-    exclude("org/sqlite/native/Windows/aarch64/**")
-    exclude("org/sqlite/native/Windows/armv7/**")
-    exclude("org/sqlite/native/Windows/x86/**")
 }
 
 tasks.build {

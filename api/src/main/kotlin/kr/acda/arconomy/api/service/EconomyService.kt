@@ -1,6 +1,6 @@
-package kr.raaaaming.arconomy.api.service
+package kr.acda.arconomy.api.service
 
-import kr.raaaaming.arconomy.api.model.CurrencyUnit
+import kr.acda.arconomy.api.model.CurrencyUnit
 import java.util.UUID
 
 /**

@@ -1,4 +1,4 @@
-package kr.raaaaming.arconomy.component
+package kr.acda.arconomy.component
 
 import cc.arccore.api.di.ArcComponent
 import java.util.Collections
@@ -49,6 +49,12 @@ class CacheComponent : AutoCloseable {
     }
 
     val size: Int get() = cache.size
+
+    /**
+     * 현재 캐시에 올라온 모든 잔액의 스냅샷.
+     * DB 스냅샷 위에 덮어쓰면(아직 플러시 안 된 dirty 값 포함) 일관된 전체 잔액을 얻는다.
+     */
+    fun snapshot(): Map<UUID, Long> = HashMap(cache)
 
     override fun close() = invalidateAll()
 }

@@ -7,5 +7,5 @@ kotlin {
 }
 
 dependencies {
-    compileOnly(rootProject.files("libs/arc-core-1.0.0-Beta.jar"))
+    compileOnly(rootProject.files("libs/arc-core-1.0.0.jar"))
 }

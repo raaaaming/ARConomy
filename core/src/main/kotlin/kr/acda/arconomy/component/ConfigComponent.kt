@@ -1,7 +1,7 @@
-package kr.raaaaming.arconomy.component
+package kr.acda.arconomy.component
 
 import cc.arccore.api.di.ArcComponent
-import kr.raaaaming.arconomy.api.model.CurrencyUnit
+import kr.acda.arconomy.api.model.CurrencyUnit
 import org.bukkit.configuration.file.YamlConfiguration
 import java.nio.file.Path
 
