@@ -5,7 +5,7 @@ plugins {
 }
 
 subprojects {
-    group = "kr.raaaaming"
+    group = "kr.acda"
     version = "1.0.0"
 
     repositories {

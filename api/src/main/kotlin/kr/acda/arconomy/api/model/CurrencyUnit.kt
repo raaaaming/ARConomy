@@ -1,4 +1,4 @@
-package kr.raaaaming.arconomy.api.model
+package kr.acda.arconomy.api.model
 
 /**
  * 화폐 단위 정의.
