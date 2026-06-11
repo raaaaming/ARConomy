@@ -1,6 +1,6 @@
 package kr.acda.arconomy.internal
 
-import cc.arccore.runtime.context.RuntimeModuleContext
+import kr.acda.arccore.runtime.context.RuntimeModuleContext
 import kr.acda.arconomy.component.CacheComponent
 import kr.acda.arconomy.component.ConfigComponent
 import kr.acda.arconomy.component.CurrencyComponent

@@ -1,6 +1,6 @@
 package kr.acda.arconomy.component
 
-import cc.arccore.api.di.ArcComponent
+import kr.acda.arccore.api.di.ArcComponent
 import kr.acda.arconomy.api.model.CurrencyUnit
 
 /**

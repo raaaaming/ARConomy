@@ -1,9 +1,9 @@
 package kr.acda.arconomy.command
 
-import cc.arccore.api.command.ARCCommand
-import cc.arccore.api.command.CommandContext
-import cc.arccore.api.command.CommandResult
-import cc.arccore.api.command.CommandSpec
+import kr.acda.arccore.api.command.ARCCommand
+import kr.acda.arccore.api.command.CommandContext
+import kr.acda.arccore.api.command.CommandResult
+import kr.acda.arccore.api.command.CommandSpec
 import kr.acda.arconomy.api.service.EconomyService
 import kr.acda.arconomy.internal.ReloadExecutor
 import org.bukkit.Bukkit

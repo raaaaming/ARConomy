@@ -1,9 +1,9 @@
 package kr.acda.arconomy
 
-import cc.arccore.api.module.BaseModule
-import cc.arccore.api.module.ModuleContext
-import cc.arccore.api.module.ModuleSpec
-import cc.arccore.runtime.context.RuntimeModuleContext
+import kr.acda.arccore.api.module.BaseModule
+import kr.acda.arccore.api.module.ModuleContext
+import kr.acda.arccore.api.module.ModuleSpec
+import kr.acda.arccore.runtime.context.RuntimeModuleContext
 import kr.acda.arconomy.api.service.EconomyService
 import kr.acda.arconomy.api.service.EconomyStorageService
 import kr.acda.arconomy.component.CacheComponent

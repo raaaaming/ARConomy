@@ -1,6 +1,6 @@
 package kr.acda.arconomy.component
 
-import cc.arccore.api.di.ArcComponent
+import kr.acda.arccore.api.di.ArcComponent
 import java.util.Collections
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
