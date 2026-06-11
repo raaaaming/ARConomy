@@ -4,8 +4,8 @@ import kr.acda.arccore.api.di.ArcComponent
 import kr.acda.arconomy.api.model.CurrencyUnit
 import kr.acda.arconomy.persistence.CurrencyMeta
 import kr.acda.arconomy.persistence.PlayerBalance
-import kr.arcadia.arcposed.service.SqliteDatabase
-import kr.arcadia.arcposed.service.SqliteStorageService
+import kr.acda.arcposed.service.SqliteDatabase
+import kr.acda.arcposed.service.SqliteStorageService
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.neq
 import org.jetbrains.exposed.v1.jdbc.deleteWhere

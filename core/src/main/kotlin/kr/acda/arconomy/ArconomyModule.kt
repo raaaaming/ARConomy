@@ -15,7 +15,7 @@ import kr.acda.arconomy.internal.ReloadExecutor
 import kr.acda.arconomy.internal.ReloadHandler
 import kr.acda.arconomy.service.EconomyServiceImpl
 import kr.acda.arconomy.service.EconomyStorageServiceImpl
-import kr.arcadia.arcposed.service.SqliteStorageService
+import kr.acda.arcposed.service.SqliteStorageService
 
 @ModuleSpec(
     id = "arconomy",
